@@ -233,10 +233,13 @@ class _Cabecalho extends StatelessWidget {
                     c.reiniciar();
                   case 'instalar':
                     c.instalarApp();
+                  case 'avisos':
+                    c.oferecerAvisos();
                 }
               },
               itemBuilder: (_) => [
                 PopupMenuItem(value: 'som', child: Text(c.som ? 'Desativar sons' : 'Ativar sons')),
+                if (c.podeAtivarAvisos) const PopupMenuItem(value: 'avisos', child: Text('Ativar notificações')),
                 if (c.podeInstalarApp) const PopupMenuItem(value: 'instalar', child: Text('Instalar app')),
                 if (c.temAtendimento && !c.encerrado) const PopupMenuItem(value: 'encerrar', child: Text('Encerrar atendimento')),
                 if (c.encerrado) const PopupMenuItem(value: 'nova', child: Text('Iniciar nova conversa')),

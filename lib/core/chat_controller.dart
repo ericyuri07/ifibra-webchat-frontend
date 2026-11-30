@@ -484,6 +484,19 @@ class ChatController extends ChangeNotifier {
 
   bool get podeInstalarApp => push.podeInstalar();
 
+  /// Mostra "Ativar avisos" no menu enquanto o cliente ainda não respondeu à permissão.
+  bool get podeAtivarAvisos => push.precisaInstalarNoIOS() || push.permissaoPush() == 'default';
+
+  /// Pelo menu: no iPhone fora da Tela de Início explica como instalar; nos outros pede a permissão.
+  void oferecerAvisos() {
+    if (push.precisaInstalarNoIOS()) {
+      cartao = CartaoNotificacao.instalarIOS;
+      notifyListeners();
+    } else {
+      ativarNotificacoes();
+    }
+  }
+
   Future<void> instalarApp() async {
     await push.instalarApp();
     notifyListeners();

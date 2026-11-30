@@ -12,10 +12,8 @@ self.addEventListener("fetch", () => {});
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { texto: e.data && e.data.text() }; }
+  // Sempre mostra: o Safari (Mac e iPhone) cancela a inscrição de quem recebe push sem notificação.
   e.waitUntil((async () => {
-    // Com o chat aberto e visível, o próprio app já mostra a mensagem: não duplica.
-    const abas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    if (abas.some((c) => c.visibilityState === "visible")) return;
     await self.registration.showNotification(d.titulo || "iFibra respondeu", {
       body: d.texto || "Você tem uma nova mensagem no atendimento.",
       icon: "icons/Icon-192.png",
