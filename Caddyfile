@@ -1,0 +1,25 @@
+{
+	# confia no X-Forwarded-Proto do túnel/proxy da frente (senão os links dos anexos saem http://)
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+# Porta 80 dentro do container; o HTTPS fica no proxy/túnel da frente.
+:80 {
+	encode gzip
+
+	# API e webhook vão para o Laravel (mesmo endereço = sem CORS)
+	@api path /webchat/* /opa/* /saude
+	handle @api {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		root * /srv
+		@semcache path / /index.html /flutter_bootstrap.js /sw.js /push.js /manifest.json /version.json
+		header @semcache Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

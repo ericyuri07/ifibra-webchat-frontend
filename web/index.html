@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Atendimento iFibra: fale com a gente pelo chat.">
+  <meta name="theme-color" content="#f46a2c">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="iFibra">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Atendimento · iFibra</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #fbfaf8; }
+    @media (prefers-color-scheme: dark) { body { background: #121212; } }
+    #carregando { position: fixed; inset: 0; display: grid; place-items: center; font: 500 15px system-ui, sans-serif; color: #6f6c66; }
+    #carregando i { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #f46a2c33; border-top-color: #f46a2c; animation: g 0.8s linear infinite; display: block; margin: 0 auto 12px; }
+    @keyframes g { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="carregando"><div><i></i>Carregando atendimento…</div></div>
+  <script src="push.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
